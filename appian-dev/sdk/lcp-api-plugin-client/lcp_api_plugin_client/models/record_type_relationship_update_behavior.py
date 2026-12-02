@@ -1,0 +1,9 @@
+from enum import StrEnum
+
+
+class RecordTypeRelationshipUpdateBehavior(StrEnum):
+    CASCADING = "CASCADING"
+    NON_CASCADING = "NON_CASCADING"
+
+    def __str__(self) -> str:
+        return str(self.value)

@@ -1,0 +1,12 @@
+from enum import StrEnum
+
+
+class PortalPublishStatusStatus(StrEnum):
+    NEW = "NEW"
+    PUBLISH_REQUEST_SENT = "PUBLISH_REQUEST_SENT"
+    REPUBLISH_REQUEST_WITH_NEW_URL_SENT = "REPUBLISH_REQUEST_WITH_NEW_URL_SENT"
+    REPUBLISH_REQUEST_WITH_SAME_URL_SENT = "REPUBLISH_REQUEST_WITH_SAME_URL_SENT"
+    UNPUBLISH_REQUEST_SENT = "UNPUBLISH_REQUEST_SENT"
+
+    def __str__(self) -> str:
+        return str(self.value)

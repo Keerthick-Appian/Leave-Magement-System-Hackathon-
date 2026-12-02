@@ -1,0 +1,38 @@
+# Shared MCP Utils CI Jobs
+
+Build [Shared MCP Utils]:
+  stage: Build Shared Libraries
+  extends: .only_main_and_dev_push_event
+  image: $PYTHON_CI_IMAGE
+  script:
+    - cd service-components/shared/mcp_utils
+    - uv build -o dist
+  artifacts:
+    paths:
+      - service-components/shared/mcp_utils/dist/*.whl
+    expire_in: 1 day
+  needs: []
+  tags:
+    - k8s-executor
+
+Unit Test [Shared MCP Utils]:
+  stage: Unit Test
+  extends:
+    - .only_main_and_dev_push_event
+    - .executor-large
+  image: $PYTHON_CI_IMAGE
+  retry: 2
+  script:
+    - artifactory_login
+    - uv sync --dev
+    - cd service-components/shared/mcp_utils
+    - uv run pytest --junitxml=report.xml tests/unit
+  artifacts:
+    when: always
+    reports:
+      junit: service-components/shared/mcp_utils/report.xml
+  needs:
+    - job: Generate LCP API SDKs
+      artifacts: true
+  tags:
+    - k8s-executor

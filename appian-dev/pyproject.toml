@@ -1,0 +1,61 @@
+[project]
+name = "lcp-mcp-server"
+version = "0.1.0"
+description = "MCP server that exposes LCP APIs as tools"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.100.0",
+    "fastmcp>=2.0.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "uvicorn>=0.30.0",
+    "lcp-api-plugin-client",
+    "lcp-client",
+    "composer-logging",
+    "shared-mcp-utils",
+    "shared-auth-events",
+    "prometheus-fastapi-instrumentator>=7.0.0",
+    "playwright>=1.40.0",
+    "truststore>=0.10.0",
+]
+
+[tool.uv.sources]
+composer-logging = { path = "lib/composer_logging", editable = true }
+shared-mcp-utils = { path = "lib/shared_mcp_utils", editable = true }
+shared-auth-events = { path = "lib/shared_auth_events", editable = true }
+lcp-api-plugin-client = { path = "sdk/lcp-api-plugin-client", editable = true }
+lcp-client = { path = "sdk/lcp-client", editable = true }
+composer-api-plugin-client = { path = "sdk/composer-api-plugin-client", editable = true }
+[project.optional-dependencies]
+dev = [
+    "datamodel-code-generator",
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.0.0",
+    "openapi-spec-validator>=0.7.0",
+]
+
+[project.scripts]
+# The browser login as a command. It exists for the Go tools in this repo, which read
+# the session file it writes and drive no browser of their own; they look for this on
+# PATH before falling back to `uv run` inside a checkout.
+lcp-login = "lcp_mcp_server.login:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+filterwarnings = ["error"]
+testpaths = ["tests/unit"]
+markers = [
+    "agent_cli: live test that drives an external AI-agent CLI (kiro-cli, claude). Needs the binary, a logged-in session, and model credits; nondeterministic. Deselected in CI with `-m 'not agent_cli'`.",
+]

@@ -1,0 +1,2 @@
+[console_scripts]
+lcp-login = lcp_mcp_server.login:main

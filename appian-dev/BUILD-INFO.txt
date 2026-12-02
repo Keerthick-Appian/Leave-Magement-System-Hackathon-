@@ -1,0 +1,11 @@
+# DevMCP Plugin Build Info
+# Generated: 2026-11-04T18:06:22Z
+
+composer_commit=f97781195823fc0a2a0938ac5fef1f43abe202a4
+composer_branch=appian-dev
+composer_dirty=false
+ae_commit=f201264afff7df85ca23d3b37c8874310da41acf
+build_timestamp=20261104-130621
+build_time_utc=2026-11-04T18:06:21Z
+plugin_src_sha=1d61a553ffa1ecc3
+mcp_src_sha=91209dba7b4edd5e

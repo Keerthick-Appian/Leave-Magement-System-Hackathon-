@@ -1,0 +1,17 @@
+from enum import StrEnum
+
+
+class RequirementActionActionType(StrEnum):
+    AI_AGENT = "AI_AGENT"
+    AI_PROCESS = "AI_PROCESS"
+    AI_SKILL = "AI_SKILL"
+    ASSIGNED_TASK = "ASSIGNED_TASK"
+    AUTOMATED_PROCESS = "AUTOMATED_PROCESS"
+    EXTERNAL_INTEGRATION = "EXTERNAL_INTEGRATION"
+    INTERFACE_DISPLAY = "INTERFACE_DISPLAY"
+    RPA_PROCESS = "RPA_PROCESS"
+    USER_ACTION = "USER_ACTION"
+    USER_NOTIFICATION = "USER_NOTIFICATION"
+
+    def __str__(self) -> str:
+        return str(self.value)

@@ -1,0 +1,6 @@
+# Contains plaintext credentials
+.kiro/settings/mcp.json
+
+# Python environment
+appian-dev/.venv/
+__pycache__/

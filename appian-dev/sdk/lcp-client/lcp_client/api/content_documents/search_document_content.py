@@ -1,0 +1,231 @@
+from http import HTTPStatus
+from typing import Any
+from urllib.parse import quote
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.error_response import ErrorResponse
+from ...models.semantic_search_result_list import SemanticSearchResultList
+from ...types import UNSET, Response, Unset
+
+
+def _get_kwargs(
+    document_id: int,
+    *,
+    query: str,
+    threshold: float | Unset = 0.0,
+    x_appian_api_version: str,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    headers["X-Appian-Api-Version"] = x_appian_api_version
+
+    params: dict[str, Any] = {}
+
+    params["query"] = query
+
+    params["threshold"] = threshold
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/content/documents/{document_id}/semantic-search".format(
+            document_id=quote(str(document_id), safe=""),
+        ),
+        "params": params,
+    }
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> ErrorResponse | SemanticSearchResultList | None:
+    if response.status_code == 200:
+        response_200 = SemanticSearchResultList.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = ErrorResponse.from_dict(response.json())
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = ErrorResponse.from_dict(response.json())
+
+        return response_403
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[ErrorResponse | SemanticSearchResultList]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    document_id: int,
+    *,
+    client: AuthenticatedClient,
+    query: str,
+    threshold: float | Unset = 0.0,
+    x_appian_api_version: str,
+) -> Response[ErrorResponse | SemanticSearchResultList]:
+    """Semantic search within a document
+
+     Search for semantically relevant passages within a single document.
+
+    Args:
+        document_id (int):
+        query (str):
+        threshold (float | Unset):  Default: 0.0.
+        x_appian_api_version (str):  Example: 2026-01-08.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ErrorResponse | SemanticSearchResultList]
+    """
+
+    kwargs = _get_kwargs(
+        document_id=document_id,
+        query=query,
+        threshold=threshold,
+        x_appian_api_version=x_appian_api_version,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    document_id: int,
+    *,
+    client: AuthenticatedClient,
+    query: str,
+    threshold: float | Unset = 0.0,
+    x_appian_api_version: str,
+) -> ErrorResponse | SemanticSearchResultList | None:
+    """Semantic search within a document
+
+     Search for semantically relevant passages within a single document.
+
+    Args:
+        document_id (int):
+        query (str):
+        threshold (float | Unset):  Default: 0.0.
+        x_appian_api_version (str):  Example: 2026-01-08.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ErrorResponse | SemanticSearchResultList
+    """
+
+    return sync_detailed(
+        document_id=document_id,
+        client=client,
+        query=query,
+        threshold=threshold,
+        x_appian_api_version=x_appian_api_version,
+    ).parsed
+
+
+async def asyncio_detailed(
+    document_id: int,
+    *,
+    client: AuthenticatedClient,
+    query: str,
+    threshold: float | Unset = 0.0,
+    x_appian_api_version: str,
+) -> Response[ErrorResponse | SemanticSearchResultList]:
+    """Semantic search within a document
+
+     Search for semantically relevant passages within a single document.
+
+    Args:
+        document_id (int):
+        query (str):
+        threshold (float | Unset):  Default: 0.0.
+        x_appian_api_version (str):  Example: 2026-01-08.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[ErrorResponse | SemanticSearchResultList]
+    """
+
+    kwargs = _get_kwargs(
+        document_id=document_id,
+        query=query,
+        threshold=threshold,
+        x_appian_api_version=x_appian_api_version,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    document_id: int,
+    *,
+    client: AuthenticatedClient,
+    query: str,
+    threshold: float | Unset = 0.0,
+    x_appian_api_version: str,
+) -> ErrorResponse | SemanticSearchResultList | None:
+    """Semantic search within a document
+
+     Search for semantically relevant passages within a single document.
+
+    Args:
+        document_id (int):
+        query (str):
+        threshold (float | Unset):  Default: 0.0.
+        x_appian_api_version (str):  Example: 2026-01-08.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        ErrorResponse | SemanticSearchResultList
+    """
+
+    return (
+        await asyncio_detailed(
+            document_id=document_id,
+            client=client,
+            query=query,
+            threshold=threshold,
+            x_appian_api_version=x_appian_api_version,
+        )
+    ).parsed

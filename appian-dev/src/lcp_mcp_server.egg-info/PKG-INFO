@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: lcp-mcp-server
+Version: 0.1.0
+Summary: MCP server that exposes LCP APIs as tools
+Requires-Python: >=3.13
+Requires-Dist: fastapi>=0.100.0
+Requires-Dist: fastmcp>=2.0.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: pydantic-settings>=2.0.0
+Requires-Dist: uvicorn>=0.30.0
+Requires-Dist: lcp-api-plugin-client
+Requires-Dist: lcp-client
+Requires-Dist: composer-logging
+Requires-Dist: shared-mcp-utils
+Requires-Dist: shared-auth-events
+Requires-Dist: prometheus-fastapi-instrumentator>=7.0.0
+Requires-Dist: playwright>=1.40.0
+Requires-Dist: truststore>=0.10.0
+Provides-Extra: dev
+Requires-Dist: datamodel-code-generator; extra == "dev"
+Requires-Dist: pyyaml; extra == "dev"

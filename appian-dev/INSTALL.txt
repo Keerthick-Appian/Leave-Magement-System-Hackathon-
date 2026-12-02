@@ -1,0 +1,78 @@
+Setup instructions: https://docs.appian.com/suite/help/latest/devmcp.html
+
+skills/appian — the Appian domain skill for AI coding assistants. The setup
+script installs it into each detected client (~/.kiro, ~/.claude, ~/.codex)
+under <client>/skills/appian. If you have edited a previously installed copy,
+the script leaves yours in place and stages the update alongside it for you
+to merge, rather than overwriting your changes.
+
+First time installing skills this way? If you want a clean copy, run the
+installer with --force. Otherwise expect it to notify you that the updated
+skills are in the bundle and that you will need to update your local copy
+yourself. After the first install, later updates apply smoothly on their own.
+
+  macOS/Linux:  ./bin/install-skills.sh
+  Windows:      bin\install-skills.bat
+
+bin/ — command-line tools, one binary per platform. Each is standalone: no
+runtime to install, and unrelated to the MCP server above.
+
+  appian-dev — the local Appian development toolchain: work on downloaded design
+    objects offline, render and test them locally, and save them back.
+      appian-dev-darwin-arm64
+      appian-dev-linux-amd64
+      appian-dev-windows-amd64.exe
+
+  sail — drives Appian SAIL interfaces from a terminal.
+      sail-darwin-arm64
+      sail-linux-amd64
+      sail-windows-amd64.exe
+
+Run the setup script for your machine once. For each tool above it picks the
+right binary, installs it under its plain name so documented command lines
+work, makes it reachable on your PATH, and then runs it to prove it works. It
+is safe to re-run, and it refuses rather than overwrite anything it did not
+put there.
+
+  macOS:    ./bin/setup-mac.sh
+  Linux:    ./bin/setup-linux.sh
+  Windows:  bin\setup-windows.bat
+
+On macOS the script also clears the quarantine flag Gatekeeper sets on
+anything downloaded, which otherwise refuses the binary with "cannot be
+opened because the developer cannot be verified". On Windows, SmartScreen
+may still show "Windows protected your PC" on a first manual run — choose
+More info -> Run anyway. Linux blocks nothing and needs no such step.
+
+skills/ — what an AI coding agent reads to drive the tools above. Each is a
+SKILL.md plus the reference files it points to.
+
+  appian — building Appian applications as local YAML files with appian-dev:
+    naming, data modeling, SAIL patterns, save order, checking and testing.
+
+  appian-server — the state a project file cannot hold: object security,
+    documents, record event configuration, runtime rows and memberships.
+
+Install them into a project, from the directory you want to work in:
+
+  appian-dev init <your-site> <your-username>
+
+That writes the MCP configuration for that environment, registers the directory,
+and puts these skills where the agent looks for them: .claude/skills for Claude
+Code, .kiro/skills plus a steering file for Kiro, .appian-dev/skills plus
+AGENTS.md for Codex. It symlinks them by default, so editing the bundle updates
+every project at once; -copy installs independent snapshots instead. Run
+`appian-dev init -h` for the rest.
+
+Per project, rather than once into ~/.claude/skills: a machine holding more than
+one bundle would otherwise have an agent reading whichever copy landed there,
+which need not be the one beside the binary it is driving.
+
+These are the skills for the tools shipped here: the appian skill states the
+skill contract number `appian-dev version` prints, so a copy taken from
+anywhere else can describe a build you do not have.
+
+They are Apache-2.0, from https://github.com/appian/dev-mcp-skills — see
+skills/LICENSE.
+
+Start with "--help": every command documents itself there.

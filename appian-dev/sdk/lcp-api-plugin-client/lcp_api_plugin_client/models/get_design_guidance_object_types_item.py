@@ -1,0 +1,25 @@
+from enum import StrEnum
+
+
+class GetDesignGuidanceObjectTypesItem(StrEnum):
+    APPLICATION = "APPLICATION"
+    CONNECTED_SYSTEM = "CONNECTED_SYSTEM"
+    CONSTANT = "CONSTANT"
+    DATA_STORE = "DATA_STORE"
+    DECISION = "DECISION"
+    DOCUMENT = "DOCUMENT"
+    EXPRESSION_RULE = "EXPRESSION_RULE"
+    FOLDER = "FOLDER"
+    GROUP = "GROUP"
+    INTEGRATION = "INTEGRATION"
+    INTERFACE = "INTERFACE"
+    PORTAL = "PORTAL"
+    PROCESS_MODEL = "PROCESS_MODEL"
+    PROCESS_MODEL_FOLDER = "PROCESS_MODEL_FOLDER"
+    RECORD_TYPE = "RECORD_TYPE"
+    SITE = "SITE"
+    TRANSLATION_SET = "TRANSLATION_SET"
+    WEB_API = "WEB_API"
+
+    def __str__(self) -> str:
+        return str(self.value)

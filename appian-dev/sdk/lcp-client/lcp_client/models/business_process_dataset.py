@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+if TYPE_CHECKING:
+    from ..models.business_process_field import BusinessProcessField
+
+
+T = TypeVar("T", bound="BusinessProcessDataset")
+
+
+@_attrs_define
+class BusinessProcessDataset:
+    """A dataset anchored on a root record type, with field mappings that tell
+    the mining service how to interpret the data.
+
+        Attributes:
+            root_record_type_appian_id (str): Appian ID of the anchor record type. Obtainable via GET /design-
+                objects/record-types.
+            fields (list[BusinessProcessField]): Field mappings for this dataset.
+    """
+
+    root_record_type_appian_id: str
+    fields: list[BusinessProcessField]
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        root_record_type_appian_id = self.root_record_type_appian_id
+
+        fields = []
+        for fields_item_data in self.fields:
+            fields_item = fields_item_data.to_dict()
+            fields.append(fields_item)
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "rootRecordTypeAppianId": root_record_type_appian_id,
+                "fields": fields,
+            }
+        )
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.business_process_field import BusinessProcessField  # noqa: PLC0415
+
+        d = dict(src_dict)
+        root_record_type_appian_id = d.pop("rootRecordTypeAppianId")
+
+        fields = []
+        _fields = d.pop("fields")
+        for fields_item_data in _fields:
+            fields_item = BusinessProcessField.from_dict(fields_item_data)
+
+            fields.append(fields_item)
+
+        business_process_dataset = cls(
+            root_record_type_appian_id=root_record_type_appian_id,
+            fields=fields,
+        )
+
+        business_process_dataset.additional_properties = d
+        return business_process_dataset
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
